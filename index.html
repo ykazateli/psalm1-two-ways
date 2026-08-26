@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Псалом 1: Два пути | Указатели</title>
+    <style>
+        /* Общие стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', sans-serif;
+            background: #fdf8e7;
+            background-image: radial-gradient(circle at 10% 20%, rgba(218, 178, 115, 0.08) 0%, rgba(0,0,0,0) 50%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 800px;
+            width: 100%;
+            background: #fff6e8;
+            border-radius: 48px;
+            box-shadow: 0 20px 35px rgba(100, 70, 30, 0.15);
+            padding: 30px 30px 40px;
+            border: 1px solid #f0dbb4;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header .studio-link {
+            display: inline-block;
+            font-size: 1rem;
+            color: #4A90D9;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #4A90D9;
+            padding-bottom: 2px;
+            transition: 0.2s;
+        }
+
+        .header .studio-link:hover {
+            color: #2c6aa0;
+            border-bottom-color: #2c6aa0;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            color: #4a3520;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: #7a5a3a;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* Шаги */
+        .step {
+            display: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step h2 {
+            font-size: 1.6rem;
+            color: #4a3520;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .step .instruction {
+            font-size: 1rem;
+            color: #7a5a3a;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f4ede4;
+            border-radius: 16px;
+        }
+
+        /* Текст Псалма для подсветки */
+        .psalm-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #3e2c1a;
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 20px;
+            border: 1px solid #e6dacb;
+            margin-bottom: 20px;
+        }
+
+        .psalm-text .clickable-word {
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+            font-weight: 500;
+        }
+
+        .psalm-text .clickable-word:hover {
+            background: #e6dacb;
+        }
+
+        .psalm-text .clickable-word.highlight-green {
+            background: #c8e6c9;
+            color: #1e5a1e;
+        }
+
+        .psalm-text .clickable-word.highlight-red {
+            background: #ffcdd2;
+            color: #8a1a1a;
+        }
+
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #f4ede4;
+            border-radius: 16px;
+        }
+
+        .counters .green {
+            color: #2e7d32;
+        }
+
+        .counters .red {
+            color: #c62828;
+        }
+
+        /* Сравнение (шаг 2) */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e6dacb;
+        }
+
+        .comparison-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .comparison-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-box li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f0e6d8;
+            font-size: 0.95rem;
+        }
+
+        .comparison-box li:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-box.green-box {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .comparison-box.red-box {
+            border-left: 4px solid #f44336;
+        }
+
+        /* Вывод (шаг 3) */
+        .tree-image {
+            font-size: 3rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .conclusion-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e6dacb;
+            margin: 15px 0;
+        }
+
+        .conclusion-box h3 {
+            font-size: 1.2rem;
+            color: #4a3520;
+            margin-bottom: 8px;
+        }
+
+        .conclusion-box p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #3e2c1a;
+        }
+
+        .conclusion-box .final {
+            font-weight: 600;
+            color: #b48a62;
+            font-size: 1.05rem;
+            margin-top: 12px;
+            border-top: 1px solid #f0e6d8;
+            padding-top: 12px;
+        }
+
+        /* Кнопки навигации */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #b48a62;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        button:hover {
+            background: #9a704a;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #d5c4b0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        button.secondary {
+            background: #e6dacb;
+            color: #4a3520;
+        }
+
+        button.secondary:hover {
+            background: #d5c4b0;
+        }
+
+        /* Футер */
+        .footer {
+            margin-top: 30px;
+            border-top: 1px solid #e6dacb;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer .studio-link {
+            color: #4A90D9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #4A90D9;
+            padding-bottom: 2px;
+            transition: 0.2s;
+        }
+
+        .footer .studio-link:hover {
+            color: #2c6aa0;
+            border-bottom-color: #2c6aa0;
+        }
+
+        .footer .small-note {
+            display: block;
+            margin-top: 6px;
+            color: #a58d7a;
+            font-size: 0.8rem;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .app-container { padding: 20px 15px; }
+            .header h1 { font-size: 1.8rem; }
+            .psalm-text { font-size: 1rem; padding: 15px; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .counters { flex-direction: column; align-items: center; gap: 6px; }
+            .nav-buttons { flex-direction: column; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- ШАПКА -->
+        <div class="header">
+            <a href="https://vk.com/ykazateli_of_christ" target="_blank" class="studio-link">
+                🕯️ Библейская студия анимации «Указатели»
+            </a>
+            <h1>📖 Псалом 1: Два пути</h1>
+            <p class="subtitle">Индуктивное изучение: наблюдай, сравни, применяй</p>
+        </div>
+
+        <!-- ШАГ 1: НАБЛЮДЕНИЕ -->
+        <div id="step1" class="step active">
+            <h2>👀 Шаг 1. Наблюдение</h2>
+            <div class="instruction">
+                🟢 Нажми на слова, которые говорят о <strong>праведных</strong>.<br>
+                🔴 Нажми на слова, которые говорят о <strong>нечестивых</strong>.
+            </div>
+
+            <div class="psalm-text" id="psalmText">
+                <span class="clickable-word" data-type="righteous">Блажен муж</span>, который не ходит на совет <span class="clickable-word" data-type="wicked">нечестивых</span>
+                и не стоит на пути <span class="clickable-word" data-type="wicked">грешных</span>
+                и не сидит в собрании <span class="clickable-word" data-type="wicked">развратителей</span>,
+                но <span class="clickable-word" data-type="righteous">в законе Господа воля его</span>,
+                и о законе <span class="clickable-word" data-type="righteous">его</span> размышляет <span class="clickable-word" data-type="righteous">он</span> день и ночь!
+                И будет <span class="clickable-word" data-type="righteous">он</span> как дерево, посаженное при потоках вод,
+                которое приносит плод свой во время своё,
+                и лист которого не вянет.
+                И во всём, что <span class="clickable-word" data-type="righteous">он</span> ни делает, успеет.
+                Не так — <span class="clickable-word" data-type="wicked">нечестивые</span>:
+                но <span class="clickable-word" data-type="wicked">они</span> как прах, возметаемый ветром.
+                Потому не устоят <span class="clickable-word" data-type="wicked">нечестивые</span> на суде
+                и <span class="clickable-word" data-type="wicked">грешники</span> — в собрании <span class="clickable-word" data-type="righteous">праведных</span>.
+                Ибо знает Господь путь <span class="clickable-word" data-type="righteous">праведных</span>,
+                а путь <span class="clickable-word" data-type="wicked">нечестивых</span> погибнет.
+            </div>
+
+            <div class="counters">
+                <span class="green">🟢 Праведных: <span id="righteousCount">0</span></span>
+                <span class="red">🔴 Нечестивых: <span id="wickedCount">0</span></span>
+            </div>
+
+            <div class="nav-buttons">
+                <button onclick="goToStep(2)" id="toStep2">➡️ Шаг 2. Сравнение</button>
+            </div>
+        </div>
+
+        <!-- ШАГ 2: СРАВНЕНИЕ -->
+        <div id="step2" class="step">
+            <h2>⚖️ Шаг 2. Сравнение</h2>
+            <p style="text-align:center; color:#7a5a3a; margin-bottom:10px;">
+                Посмотри, как противопоставлены два пути.
+            </p>
+
+            <div class="comparison-grid">
+                <div class="comparison-box green-box">
+                    <h3>🌳 Праведный</h3>
+                    <ul>
+                        <li>✅ Блажен (счастлив, благословен)</li>
+                        <li>✅ как дерево у воды</li>
+                        <li>✅ приносит плод</li>
+                        <li>✅ лист не вянет</li>
+                        <li>✅ успевает в делах</li>
+                        <li>✅ Господь знает его путь</li>
+                    </ul>
+                </div>
+                <div class="comparison-box red-box">
+                    <h3>🌪️ Нечестивый</h3>
+                    <ul>
+                        <li>❌ как прах, возметаемый ветром</li>
+                        <li>❌ не устоит на суде</li>
+                        <li>❌ путь погибнет</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="instruction" style="text-align:center;">
+                💭 <strong>Вопрос для размышления:</strong><br>
+                Что общего во всех описаниях праведного и что общего в описаниях нечестивого?
+            </div>
+
+            <div class="nav-buttons">
+                <button class="secondary" onclick="goToStep(1)">⬅️ Назад</button>
+                <button onclick="goToStep(3)">➡️ Шаг 3. Вывод</button>
+            </div>
+        </div>
+
+        <!-- ШАГ 3: ВЫВОД -->
+        <div id="step3" class="step">
+            <h2>💧 Шаг 3. Вывод</h2>
+
+            <div class="tree-image">🌳💧</div>
+
+            <div class="conclusion-box">
+                <h3>❓ Почему праведный подобен дереву у воды?</h3>
+                <p>Потому что он постоянно питается Словом Божьим (вода). Его жизнь укоренена в Источнике жизни, поэтому он <strong>приносит плод</strong> и не засыхает даже в трудные времена.</p>
+            </div>
+
+            <div class="conclusion-box">
+                <h3>❓ Что происходит с нечестивыми?</h3>
+                <p>Они, напротив, лишены этого источника. Как прах, который ветер уносит, их жизнь неустойчива, и в итоге <strong>их путь погибнет</strong>. Они не устоят перед судом Божьим.</p>
+            </div>
+
+            <div class="conclusion-box">
+                <h3>❓ В чём главный выбор?</h3>
+                <p>Псалом 1 показывает, что есть <strong>два пути</strong>: путь жизни и роста (для праведных) и путь гибели и нестабильности (для нечестивых). Этот выбор определяется тем, с кем мы ходим и чем питаем свою душу.</p>
+            </div>
+
+            <div class="conclusion-box" style="border-left: 4px solid #b48a62;">
+                <p class="final">
+                    🌱 <strong>Быть как дерево у воды</strong> — значит постоянно питаться Словом Божьим и доверять Ему. Это приносит жизнь и силу даже в трудные времена. Путь нечестивых же, напротив, ведёт к гибели.
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="secondary" onclick="goToStep(2)">⬅️ Назад</button>
+                <button onclick="resetAll()">🔄 Пройти заново</button>
+            </div>
+        </div>
+
+        <!-- ФУТЕР -->
+        <div class="footer">
+            <a href="https://vk.com/ykazateli_of_christ" target="_blank" class="studio-link">
+                🕯️ Изучайте Писание вместе с «Указателями»
+            </a>
+            <span class="small-note">Индуктивный метод: наблюдай, сравни, применяй</span>
+        </div>
+    </div>
+
+    <script>
+        // ============ ЛОГИКА ПОДСВЕТКИ ============
+        const clickableWords = document.querySelectorAll('.clickable-word');
+        const righteousCountSpan = document.getElementById('righteousCount');
+        const wickedCountSpan = document.getElementById('wickedCount');
+
+        let righteousCount = 0;
+        let wickedCount = 0;
+
+        clickableWords.forEach(word => {
+            word.addEventListener('click', function() {
+                const type = this.dataset.type;
+
+                // Если уже подсвечено — убираем подсветку
+                if (this.classList.contains('highlight-green') || this.classList.contains('highlight-red')) {
+                    this.classList.remove('highlight-green', 'highlight-red');
+                    if (type === 'righteous') righteousCount--;
+                    else if (type === 'wicked') wickedCount--;
+                    updateCounters();
+                    return;
+                }
+
+                // Подсвечиваем в зависимости от типа
+                if (type === 'righteous') {
+                    this.classList.add('highlight-green');
+                    righteousCount++;
+                } else if (type === 'wicked') {
+                    this.classList.add('highlight-red');
+                    wickedCount++;
+                }
+                updateCounters();
+            });
+        });
+
+        function updateCounters() {
+            righteousCountSpan.textContent = righteousCount;
+            wickedCountSpan.textContent = wickedCount;
+        }
+
+        // ============ НАВИГАЦИЯ ПО ШАГАМ ============
+        function goToStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            // Прокручиваем к началу контейнера (для телефонов)
+            document.querySelector('.app-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetAll() {
+            // Сбрасываем подсветку
+            clickableWords.forEach(word => {
+                word.classList.remove('highlight-green', 'highlight-red');
+            });
+            righteousCount = 0;
+            wickedCount = 0;
+            updateCounters();
+
+            // Возвращаемся к шагу 1
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
